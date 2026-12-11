@@ -5,7 +5,7 @@ export default function Footer() {
     <footer style={{ background: '#0d0d0d', borderTop: '1px solid rgba(255,255,255,0.07)', padding: '40px 0' }}>
       <div className="max-w-7xl mx-auto px-8 md:px-14" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
         <span style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.22)', fontFamily: 'JetBrains Mono, monospace' }}>
-          © 2025 Jaegyoon Lee
+          © 2026 Jaegyoon Lee
         </span>
         <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
           {[

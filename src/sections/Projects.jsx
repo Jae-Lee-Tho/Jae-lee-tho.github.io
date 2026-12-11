@@ -3,7 +3,10 @@ import { motion } from 'framer-motion'
 import { projects } from '../data/projects'
 
 const categoryLabel = {
-  'drone-control': 'EMBEDDED SYSTEMS',
+  'drone-control': 'SIGNAL PROCESSING / EMBEDDED',
+  'pick-and-place': 'ROBOT MANIPULATION',
+  'line-following-car': 'CONTROL / EMBEDDED',
+  'make-paper-easy': 'OPEN SOURCE TOOL',
   'fpga-slot-machine': 'DIGITAL HARDWARE',
   'teragotchi': 'AI / MOBILE',
   'ai-compatibility': 'MACHINE LEARNING',
@@ -12,12 +15,15 @@ const categoryLabel = {
 }
 
 const techLabel = {
-  'drone-control': 'Python · Arduino · EMG',
+  'drone-control': 'Vosk · SSVEP · ESP32',
+  'pick-and-place': 'Python · pymycobot · Inverse Kinematics',
+  'line-following-car': 'Arduino · PID · CAD',
+  'make-paper-easy': 'Python · Agent Skill',
   'fpga-slot-machine': 'SystemVerilog · FPGA',
   'teragotchi': 'Flutter · FastAPI · OpenAI',
   'ai-compatibility': 'TensorFlow · Django · AWS',
   'food-chatbot': 'DialogFlow · FastAPI',
-  'otv': 'Jetson · Arduino · C++',
+  'otv': 'Arduino Mega · Jetson · C++',
 }
 
 function ProjectRow({ project, index, onClick }) {
@@ -129,7 +135,7 @@ export default function Projects() {
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.6 }}
               style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', lineHeight: 1.75 }}>
-              Hardware, AI, and software systems built at the intersection of research and engineering.
+              Robots, firmware, and software tools built across research, coursework, and side projects.
             </motion.p>
 
             <motion.div

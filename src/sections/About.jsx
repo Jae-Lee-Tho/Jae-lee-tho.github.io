@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 
-const bio = `ECE student and researcher at the University of Washington, focused on the intersection of robotics, embedded systems, and AI. I build things that move, think, and communicate — from assistive drone control systems to AI-powered wellness apps. Currently seeking internship opportunities in hardware, robotics, and intelligent systems.`
+const bio = `ECE student and researcher at the University of Washington, working on firmware, perception and validation for robots, from a motor’s control signal up to a patrol robot’s certification tests. Recent work includes timing and localization for the Patrover patrol robot at Dogu Robotics, aircraft tracking at the UW ARC Lab, and flight controller firmware with Husky Robotics. Currently seeking internship opportunities in robotics and autonomous systems.`
 
 const roles = ['Researcher', 'Engineer', 'Builder']
 
@@ -111,9 +111,10 @@ export default function About() {
               {[
                 ['Degree', 'B.S. Electrical & Computer Engineering'],
                 ['University', 'University of Washington'],
-                ['Focus', 'Robotics, AI, Embedded Systems'],
+                ['Graduation', 'Expected June 2027'],
+                ['Focus', 'Firmware, Perception, Validation'],
                 ['Languages', 'Python, C/C++, JavaScript, SystemVerilog'],
-                ['Interests', 'Autonomous Systems, Signal Processing, MLOps'],
+                ['Interests', 'Autonomous Systems, Robotics, Signal Processing'],
               ].map(([k, v]) => (
                 <div key={k} style={{ display: 'flex', borderBottom: '1px solid rgba(255,255,255,0.07)', padding: '11px 0' }}>
                   <span style={{ width: 100, flexShrink: 0, fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.38)', fontFamily: 'JetBrains Mono, monospace' }}>{k}</span>

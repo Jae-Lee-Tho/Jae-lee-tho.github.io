@@ -9,7 +9,7 @@ export const achievements = [
     description:
       'Received the Director’s Award for proposing a robotics solution using the RFI (Robot Feasibility Index) framework in collaboration with a security robotics company.',
     details:
-      'Worked in a multidisciplinary team to develop a robotics-based solution for a South Korean security robotics company (Doosan Robotics / 도구공간). Introduced the concept of RFI (Robot Feasibility Index) and conducted industry interviews to evaluate deployment feasibility. The team was recognized with the Director’s Award for delivering a practical, scalable solution with strong technical and business viability.',
+      'Worked in a multidisciplinary team to develop a robotics-based solution for a South Korean security robotics company (Dogu Robotics / 도구공간). Introduced the concept of RFI (Robot Feasibility Index) and conducted industry interviews to evaluate deployment feasibility. The team was recognized with the Director’s Award for delivering a practical, scalable solution with strong technical and business viability.',
     certificateUrl: 'https://www.seattlekdaily.com/news/articleView.html?idxno=19295',
     iconColor: '#0ea5e9',
   },
@@ -35,7 +35,7 @@ export const achievements = [
     issuer: 'University of Maryland, College Park',
     category: 'Academic Award',
     description:
-      "Earned Dean's List recognition for Spring 2024, Fall 2023 at the University of Maryland for outstanding academic performance in the Computer Engineering program.sss",
+      "Earned Dean's List recognition for Spring 2024, Fall 2023 at the University of Maryland for outstanding academic performance in the Computer Engineering program.",
     details:
       "This Dean's List award for Fall 2023 marks the first semester of Computer Engineering studies at UMD, demonstrating a strong academic start at a new institution while adapting to a rigorous engineering curriculum.",
     certificateUrl: null,

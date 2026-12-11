@@ -1,4 +1,4 @@
-// ─── REPLACE or add skill categories and items ───────────────────────────────
+// Skill categories and items. `id` picks the icon in src/sections/Skills.jsx.
 export const skillCategories = [
   {
     id: 'languages',
@@ -7,16 +7,22 @@ export const skillCategories = [
     skills: ['Python', 'C', 'C++', 'Java', 'JavaScript', 'Dart', 'SystemVerilog', 'HTML/CSS'],
   },
   {
-    id: 'frontend',
-    icon: '[]',
-    title: 'Frontend Development',
-    skills: ['React', 'Flutter', 'TailwindCSS', 'Vite', 'HTML/CSS'],
+    id: 'robotics',
+    icon: '⚙',
+    title: 'Firmware & Robotics',
+    skills: ['STM32', 'ROS / ROS 2', 'CAN', 'DShot', 'DMA', 'Timing Measurement', 'Arduino', 'ESP32', 'NVIDIA Jetson', 'Isaac Sim', 'MuJoCo', 'FPGA'],
   },
   {
-    id: 'backend',
-    icon: '</>',
-    title: 'Backend & APIs',
-    skills: ['FastAPI', 'Django', 'Node.js', 'REST APIs', 'Webhooks'],
+    id: 'perception',
+    icon: '◎',
+    title: 'Perception & Autonomy',
+    skills: ['Object Detection', 'Multi-Object Tracking', 'Kalman Filtering', 'GNSS Localization', 'Navigation', 'Signal Processing', 'Inverse Kinematics', 'Test Automation'],
+  },
+  {
+    id: 'frontend',
+    icon: '[]',
+    title: 'Web, Mobile & APIs',
+    skills: ['React', 'Flutter', 'TailwindCSS', 'Vite', 'FastAPI', 'Django', 'Node.js', 'REST APIs', 'Webhooks'],
   },
   {
     id: 'databases',
@@ -25,15 +31,9 @@ export const skillCategories = [
     skills: ['MySQL', 'Supabase', 'Firebase', 'PostgreSQL', 'AWS'],
   },
   {
-    id: 'robotics',
-    icon: '⚙',
-    title: 'Robotics & Embedded',
-    skills: ['ROS2', 'Arduino', 'NVIDIA Jetson', 'Isaac Sim', 'FPGA', 'Embedded C'],
-  },
-  {
     id: 'tools',
     icon: '✦',
     title: 'Tools & Design',
-    skills: ['Git', 'VS Code', 'Android Studio', 'Xcode', 'Matlab', 'Figma', 'Agile/Scrum'],
+    skills: ['Git', 'Docker', 'VS Code', 'Android Studio', 'Xcode', 'Matlab', 'Figma', 'Agile/Scrum'],
   },
 ]

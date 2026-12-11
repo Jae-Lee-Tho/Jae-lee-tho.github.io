@@ -64,6 +64,17 @@ export default function ProjectDetail() {
           <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-8 md:gap-12 items-start">
             {/* Main */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              {project.image && project.image !== project.poster && (
+                <motion.figure
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+                  style={{ border: '1px solid rgba(255,255,255,0.07)', overflow: 'hidden', margin: 0 }}>
+                  <img src={project.image} alt={project.imageCaption || project.title}
+                    style={{ width: '100%', display: 'block', opacity: 0.9 }} />
+                  {project.imageCaption && (
+                    <figcaption style={{ padding: '10px 14px', fontSize: 10, letterSpacing: '0.06em', color: 'rgba(255,255,255,0.35)', fontFamily: 'JetBrains Mono, monospace' }}>{project.imageCaption}</figcaption>
+                  )}
+                </motion.figure>
+              )}
               <motion.div
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                 style={{ border: '1px solid rgba(255,255,255,0.07)', padding: '28px' }}>
@@ -114,6 +125,16 @@ export default function ProjectDetail() {
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
                 style={{ border: '1px solid rgba(255,255,255,0.07)', padding: '24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <p className="spec-label" style={{ marginBottom: 8 }}>Links</p>
+                {project.video && (
+                  <a href={project.video} target="_blank" rel="noreferrer" className="btn-ghost" style={{ fontSize: 10, justifyContent: 'center' }}>
+                    {project.videoLabel || 'Watch Video'} →
+                  </a>
+                )}
+                {project.link && (
+                  <a href={project.link} target="_blank" rel="noreferrer" className="btn-ghost" style={{ fontSize: 10, justifyContent: 'center' }}>
+                    {project.linkLabel || 'Website'} →
+                  </a>
+                )}
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost" style={{ fontSize: 10, justifyContent: 'center' }}>
                     GitHub →
@@ -124,7 +145,7 @@ export default function ProjectDetail() {
                     Live Demo →
                   </a>
                 )}
-                {!project.github && !project.live && (
+                {!project.github && !project.live && !project.video && !project.link && (
                   <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.2)', fontFamily: 'JetBrains Mono, monospace' }}>Private / Internal</span>
                 )}
               </motion.div>

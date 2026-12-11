@@ -1,6 +1,7 @@
 // Display order is set by hand (array order = row order on the homepage).
 // Add a photo by putting it in /public/experience/ and setting `image: '/experience/<file>.jpg'` (4:3 recommended).
 // `category` and `techLine` are shown on the homepage row.
+// Optional `video` + `videoLabel` add a video button to the detail page's Links box.
 export const experience = [
   {
     slug: 'dogu-robotics',
@@ -22,20 +23,24 @@ export const experience = [
     description:
       'Software engineering internship at DOGU Robotics, which builds AI-powered autonomous security and patrol robots such as Patrover. I worked across firmware validation, ROS localization and navigation, and test automation to support validation and certification of the Patrover platform.',
     highlights: [
-      'Instrumented STM32 firmware with DWT cycle-counter timing to measure worst-case CAN round-trip latency across four motor-driver nodes with zero timeouts, and E-Stop response; found and fixed a trigger-counting defect in the measurement path',
-      'Developed ROS localization logic that switches indoor/boundary/outdoor modes from GNSS horizontal accuracy with hysteresis and dwell gating, validated against design timing, and implemented waypoint navigation to GPS-coordinate goals',
-      'Built an LLM agent pipeline using tool calling that routes validation requests to per-test agents, which provision the containerized environment and launch certification tests, from fully automated runs to operator-guided procedures',
+      'Moved the emergency-stop (E-Stop) timing measurement from HAL_GetTick, which resolves only to 1 ms, to the ARM DWT cycle counter on the STM32, and measured an E-Stop response of 522 ms from trigger to wheels stopped across ten trials (limit 1 s), with the stop command issued within 21 ms',
+      'Measured a worst-case CAN round-trip latency of 1.84 ms across all four motor-driver nodes (limit 5 ms) with zero timeouts; found and fixed a trigger-counting defect in the measurement path',
+      'Developed ROS localization logic that switches indoor/boundary/outdoor modes from the GNSS receiver’s reported horizontal accuracy, with hysteresis and dwell gating so the mode does not flicker at a doorway, and implemented waypoint navigation to GPS-coordinate goals',
+      'Validated the mode switching on a run of about 1 h 20 min (108,876 samples): 12 mode transitions, all within 0.1 s of the design timing',
+      'Built an LLM agent pipeline using tool calling that routes each validation request to a per-test agent, which provisions the containerized environment and launches the test; it covered a 13-procedure certification dry-run across firmware, motion planning, perception and AI in automated, semi-automated and operator-guided modes',
     ],
     tags: ['Patrol Robot', 'Firmware Validation', 'Localization', 'Test Automation', 'LLM Agents'],
     tech: ['STM32', 'CAN', 'ROS', 'GNSS/RTK', 'Docker', 'Python', 'LLM Tool Calling', 'Oscilloscope'],
     link: 'https://www.dogurobotics.com/',
     linkLabel: 'Company Website',
+    video: 'https://youtu.be/LQ-xTxJY2Pc',
+    videoLabel: 'Patrover Video',
     bgColor: '#2563eb',
   },
   {
     slug: 'arc-lab',
     category: 'RESEARCH',
-    techLine: 'Computer Vision · Tracking',
+    techLine: 'Computer Vision · Tracking · Kalman Filter',
     role: 'Undergraduate Research Intern',
     org: 'ARC Lab (Autonomy, Robotics & Connectivity Lab), University of Washington',
     orgShort: 'UW ARC Lab',
@@ -43,25 +48,32 @@ export const experience = [
     period: 'Mar 2026 – Present',
     image: '/experience/arc-logo.png',
     imageFit: 'contain',
-    shortDesc:
-      'Developing a vision-based Detect-and-Avoid pipeline that tracks aerial objects using onboard camera systems.',
-    description:
-      'Undergraduate research at the Autonomy, Robotics & Connectivity Lab at the University of Washington, focused on vision-based Detect-and-Avoid (DAA) for aerial autonomy.',
-    highlights: [
-      'Developed a vision-based Detect-and-Avoid (DAA) pipeline for tracking aerial objects using onboard camera systems',
-      'Implemented core perception modules including frame alignment, object detection, and multi-frame tracking for aerial objects',
-      'Integrated perception outputs with downstream control components to support end-to-end autonomous system development',
+    gallery: [
+      { src: '/experience/arc-tracking-before.jpg', caption: 'Before: the track restarts as ID 2' },
+      { src: '/experience/arc-tracking-after.jpg', caption: 'After both fixes: still ID 1' },
     ],
-    tags: ['Computer Vision', 'Detect-and-Avoid', 'Tracking', 'Python'],
-    tech: ['Python', 'Object Detection', 'Multi-frame Tracking', 'Frame Alignment'],
+    shortDesc:
+      'Traced identity switches in a vision-based Detect-and-Avoid aircraft tracker to two bugs with an ablation study, taking ID switches from 5 to 0.',
+    description:
+      'Undergraduate research at the Autonomy, Robotics & Connectivity Lab at the University of Washington on vision-based Detect-and-Avoid (DAA) for aerial autonomy. The lab’s vision pipeline tracks aircraft from an onboard camera (frame alignment, detection, then Kalman-filter tracking) and computes angular rate and time to closest approach for each track. When the tracker gives one aircraft a new ID, that track and its velocity estimate start over, so I set out to find why one aircraft kept getting new IDs.',
+    highlights: [
+      'Ran a one-at-a-time ablation over the tracker’s settings on 5 simulator clips (1,611 frames), scored with IDF1 and track IDs per aircraft',
+      'Found two bugs that hid each other: the tracker added the detector’s frame-to-frame offset on top of the Kalman prediction, so the predicted position moved twice, and a minimum-speed check compared px/s against a px/frame threshold, so 59% of matches fell through to the IoU fallback',
+      'With both fixes, mean IDF1 rose from 0.881 to 0.987 and ID switches fell from 5 to 0 (1.6 to 1.0 track IDs per aircraft); neither fix was enough alone. Next step: repeat on real flight footage',
+      'Contributing to a radar–camera fusion paper (IEEE/ION PLANS 2027): built a camera detection-versus-range pipeline and ran it on all 251,541 frames of 643 tuning encounters',
+    ],
+    tags: ['Computer Vision', 'Detect-and-Avoid', 'Multi-Object Tracking', 'Ablation Study', 'Sensor Fusion'],
+    tech: ['Python', 'Kalman Filter', 'Object Detection', 'Optical Flow', 'IDF1 Evaluation'],
     link: 'https://www.arcuw.org/',
     linkLabel: 'Lab Website',
+    video: 'https://youtu.be/cI7Msp9tZTs',
+    videoLabel: 'Tracking Video',
     bgColor: '#4f46e5',
   },
   {
     slug: 'husky-robotics',
     category: 'STUDENT TEAM',
-    techLine: 'C++ · STM32H7 · PX4',
+    techLine: 'C++ · STM32H7 · DShot · PX4',
     role: 'Firmware Subteam Member',
     org: 'Husky Robotics — Drone Subteam',
     orgShort: 'Husky Robotics',
@@ -69,17 +81,22 @@ export const experience = [
     period: 'Apr 2026 – Present',
     image: '/experience/husky-logo.png',
     imageFit: 'contain',
+    gallery: [
+      { src: '/experience/husky-dshot-bench.jpg', caption: 'The chain on the bench: NUCLEO-H753ZI sending DShot, NUCLEO-G431KB running AM32, DRV8320RS power stage, motor and bench supply' },
+      { src: '/experience/husky-esc-simulator.jpg', caption: 'The ESC bench simulator after its first run: the chain as a circuit, and the results it reports' },
+    ],
     shortDesc:
-      'Building STM32H743 flight controller firmware for a custom drone board, from sensors and motors to automated hardware tests.',
+      'Building STM32H743 flight controller firmware for a custom drone board, from sensors and the DShot motor link to automated hardware tests and an ESC bench simulator.',
     description:
       'Firmware work on the Husky Robotics drone subteam at the University of Washington, building the low-level firmware for a custom flight controller board as the base for porting the PX4 autopilot.',
     highlights: [
       "Built the flight controller's sensor and motor firmware in C++ on an STM32H743, giving the team a working base to port the PX4 autopilot onto the custom board",
       'Created automated hardware test firmware that validates the IMUs, barometer and motor outputs in a single run, replacing manual board debugging',
-      'Implemented DShot600 motor control to AM32-based ESCs and fixed an STM32H7 DMA cache issue that silently blocked motor commands',
+      'Implemented DShot600 (600 kbit/s) with bidirectional RPM telemetry to AM32-based ESCs, verified at the bit level against the AM32 firmware, and fixed an STM32H7 data-cache issue that silently blocked the DMA motor commands',
+      'Built a simulator of the team’s ESC chain, from bench supply to motor, that replays a DShot throttle sequence and reports bus voltage, currents, desyncs and RPM, so motor start-up can be tested without risking hardware',
     ],
     tags: ['C++', 'STM32H7', 'PX4', 'DShot', 'Embedded'],
-    tech: ['C++', 'STM32H743', 'PX4', 'DShot600', 'AM32 ESC', 'DMA'],
+    tech: ['C++', 'STM32H743', 'PX4', 'DShot600', 'AM32 ESC', 'DRV8320', 'DMA'],
     link: 'https://uwrobots.org/',
     linkLabel: 'Team Website',
     bgColor: '#7c3aed',
@@ -97,6 +114,7 @@ export const experience = [
     gallery: [
       { src: '/experience/snu-yolo-depth.jpg', caption: 'YOLO + depth 3D object detection with a RealSense camera' },
       { src: '/experience/snu-scenegraph.jpg', caption: 'House-environment scene graph for route planning' },
+      { src: '/experience/snu-isaac-sim-g1.jpg', caption: 'Recording in Isaac Sim the pose the G1 should stand at for each object in the scene graph' },
       { src: '/experience/snu-ev-wiring.jpg', caption: 'Hand-drawn LIMBO EV wiring diagram: battery, motor driver, switches, Arduino Nano' },
     ],
     shortDesc:

@@ -1,7 +1,7 @@
 const ITEMS = [
-  'ECE', '·', 'ROBOTICS', '·', 'EMBEDDED SYSTEMS', '·', 'SIGNAL PROCESSING', '·',
-  'PYTHON', '·', 'ARDUINO', '·', 'FPGA', '·', 'NEURAL NETWORKS', '·',
-  'AUTONOMOUS SYSTEMS', '·', 'FLUTTER', '·', 'ROS2', '·', 'COMPUTER VISION', '·',
+  'ECE', '·', 'ROBOTICS', '·', 'FIRMWARE', '·', 'STM32', '·',
+  'PERCEPTION', '·', 'COMPUTER VISION', '·', 'ROS 2', '·', 'GNSS LOCALIZATION', '·',
+  'SIGNAL PROCESSING', '·', 'VALIDATION', '·', 'AUTONOMOUS SYSTEMS', '·', 'PYTHON', '·', 'C++', '·',
 ]
 
 const STYLE = `

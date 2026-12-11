@@ -177,7 +177,7 @@ function DroneBlueprintSVG() {
       <motion.text x="490" y="296" textAnchor="end" fill="white" fontSize="7"
         fontFamily="JetBrains Mono, monospace"
         initial={{ opacity: 0 }} animate={{ opacity: 0.25 }} transition={d(1.35)}>
-        REV 03 / 2025
+        REV 03 / 2026
       </motion.text>
       <motion.text x="490" y="308" textAnchor="end" fill="white" fontSize="7"
         fontFamily="JetBrains Mono, monospace"
@@ -219,7 +219,7 @@ export default function Hero() {
         {/* Metadata strip */}
         <div style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div className="max-w-7xl mx-auto px-8 md:px-14" style={{ display: 'flex', gap: 28, alignItems: 'center', height: 34 }}>
-            {[['STATUS', 'ACTIVE'], ['CLASS', 'ECE / RESEARCH'], ['VERSION', 'v2025.1'], ['LOCATION', 'SEA, USA']].map(([k, v]) => (
+            {[['STATUS', 'ACTIVE'], ['CLASS', 'ECE / RESEARCH'], ['VERSION', 'v2026.2'], ['LOCATION', 'SEA, USA']].map(([k, v]) => (
               <div key={k} className={k === 'VERSION' || k === 'LOCATION' ? 'hidden md:flex' : 'flex'} style={{ gap: 8, alignItems: 'center', flexShrink: 0 }}>
                 <span style={{ fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.28)', fontFamily: 'JetBrains Mono, monospace' }}>{k}</span>
                 <span style={{ fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', fontFamily: 'JetBrains Mono, monospace' }}>{v}</span>
@@ -270,7 +270,7 @@ export default function Hero() {
               </motion.p>
 
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.7 }}>
-                <SpecRow label="Focus" value="ECE / Robotics / AI" />
+                <SpecRow label="Focus" value="Robotics / Firmware / Perception" />
                 <SpecRow label="Education" value="Univ. of Washington" />
                 <SpecRow label="Role" value="Engineer & Researcher" />
                 <SpecRow label="Location" value="Seattle, WA" />
@@ -313,7 +313,7 @@ export default function Hero() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }}
             style={{ borderTop: '1px solid rgba(255,255,255,0.07)', marginTop: 52, paddingTop: 18, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)', fontFamily: 'JetBrains Mono, monospace' }}>SCROLL TO EXPLORE</span>
-            <span style={{ fontSize: 9, letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', color: 'rgba(255,255,255,0.2)' }}>© 2025 JAEGYOON LEE</span>
+            <span style={{ fontSize: 9, letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace', color: 'rgba(255,255,255,0.2)' }}>© 2026 JAEGYOON LEE</span>
           </motion.div>
         </div>
       </motion.div>

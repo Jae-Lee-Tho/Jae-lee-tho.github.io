@@ -1,26 +1,118 @@
-// ─── REPLACE with your actual project content ───────────────────────────────
+// Display order is set by hand (array order = row order on the homepage).
+// Optional fields: `image` (4:3 thumbnail, also shown on the detail page), `poster`,
+// `video` + `videoLabel`, and `link` + `linkLabel` for a non-GitHub page.
 export const projects = [
   {
     slug: 'drone-control',
-    title: 'Voice & EEG Assistive Drone Control',
+    title: 'Voice + SSVEP Drone Control',
     image: '/projects/drone-poster.jpg',
     poster: '/projects/drone-poster.jpg',
     shortDesc:
-      'A multimodal UAV control system integrating voice recognition and EMG signal processing for hands-free drone navigation.',
+      'Hands-free drone control with a second opinion: a brain-signal (SSVEP) channel has to agree with the voice command before the drone moves.',
     description:
-      'Designed a multimodal assistive UAV control system that combines voice recognition and EMG signal processing, enabling fully hands-free drone navigation. The system processes real-time signals through a Python pipeline (Voice → Intent Classification → EMG Processing → Flight Commands) using embedded firmware for low-latency actuation. Signal filtering, threshold tuning, and command validation were optimized to improve accuracy and stability during dynamic flight testing.',
-    tags: ['Python', 'Arduino', 'Embedded Systems', 'Signal Processing', 'UAV'],
-    tech: ['Python', 'Arduino', 'EEG Sensors', 'Embedded C', 'Signal Filtering'],
+      'Voice commands are fast, but one misheard word moves a drone. Our team of four added an independent second channel, a brain signal, that has to agree with the voice command before anything is sent. Looking at a light that flickers at a set frequency produces EEG activity at that frequency (SSVEP), so each command gets its own flicker frequency between 9.25 and 14.75 Hz. Voice is recognized with Vosk, the SSVEP channel is classified with canonical correlation analysis (CCA), and a command goes from the ESP32 to the flight controller only when both agree. The work was advised by Prof. John Raiti and accepted as a poster at UW’s 29th Research Symposium.',
+    tags: ['UAV', 'Signal Processing', 'EEG / SSVEP', 'Embedded Systems', 'Assistive Tech'],
+    tech: ['Python', 'Vosk', 'CCA', 'ESP32', 'Raspberry Pi', 'PID Tuning'],
     github: 'https://github.com/jlee1296',
     live: null,
-    period: 'Feb 2025 – Present',
+    period: '2026',
     highlights: [
-      'Real-time multimodal control pipeline with <50ms latency',
-      'EMG signal filtering and threshold auto-calibration',
-      'Voice intent classification with custom wake-word detection',
-      'Stable flight performance validated through dynamic testing sessions',
+      'Built the ESP32 bridge between the Raspberry Pi sensing unit and the flight controller to cut command latency, and tuned the PID loops for stable flight',
+      'Handled airworthiness checks, drawing on an FAA Airframe & Powerplant (A&P) background, on a team spanning CS, ECE and biochemistry',
+      'Combined mode reached 98.8% command accuracy, against 98.9% for voice only and 95.4% for SSVEP only: requiring agreement cost 0.1 points while rejecting every command the two channels disagreed on',
+      'Our own real-time EEG was too noisy to show SSVEP peaks, so the SSVEP channel was evaluated on an open EEG dataset (Nakanishi et al.) with the acceptance threshold set by Youden’s J index',
     ],
     bgColor: '#2563eb',
+  },
+  {
+    slug: 'pick-and-place',
+    title: 'Pick and Place with a Robot Arm',
+    image: '/projects/pick-and-place.jpg',
+    imageCaption: 'The arm gripping the top block of the tower in the human-robot routine',
+    shortDesc:
+      'A 6-DOF mechArm 270 Pi that assembles the letter H from 12 blocks on its own, using inverse kinematics only.',
+    description:
+      'Course project for EE 347 at the University of Washington. I programmed a 6-DOF mechArm 270 Pi to assemble the letter H from 12 blocks on a tabletop on its own, with inverse kinematics as the only control method. Every block was placed within a 40 mm tolerance.',
+    tags: ['Robot Manipulation', 'Inverse Kinematics', 'Path Planning', 'Human-Robot Interaction'],
+    tech: ['Python', 'pymycobot', 'mechArm 270 Pi', 'Inverse Kinematics', 'Forward Kinematics'],
+    github: null,
+    live: null,
+    video: 'https://youtube.com/shorts/2kHSlDNeMPo',
+    videoLabel: 'Watch Video',
+    period: 'Fall 2026',
+    highlights: [
+      'Designed the block placement order and the collision-free pick-and-place paths for all 12 blocks',
+      'Validated the inverse-kinematics solutions against forward kinematics, logging joint angles and Cartesian coordinates to CSV',
+      'Wrote a human-robot routine in which the arm and a person take turns taking apart and rebuilding a 5-block tower, each in a separate zone so their paths never cross',
+      'Placed every block within a 40 mm tolerance',
+    ],
+    bgColor: '#0d9488',
+  },
+  {
+    slug: 'line-following-car',
+    title: 'Line-Following Car',
+    image: '/projects/line-following-car.jpg',
+    shortDesc:
+      'A PID line-following car built end to end, from CAD to Arduino code, that finished the course in 28 seconds.',
+    description:
+      'Course project for EE 201 at the University of Washington. I did the whole build, from CAD and design to the Arduino code. The car calibrates on white and black, then follows the line with PID control. It finished the course in 28 seconds, a top-3 time in the class.',
+    tags: ['Robotics', 'Control', 'Embedded Systems'],
+    tech: ['Arduino', 'PID Control', 'CAD'],
+    github: null,
+    live: null,
+    video: 'https://youtube.com/shorts/aZMPWQFY8pI',
+    videoLabel: 'Watch Video',
+    period: 'EE 201 · UW',
+    highlights: [
+      'Did the whole build solo, from CAD and mechanical design to the Arduino code',
+      'Calibrates on white and black, then follows the line with PID control',
+      'Finished the course in 28 seconds, in the top 3 of the class',
+    ],
+    bgColor: '#ea580c',
+  },
+  {
+    slug: 'otv',
+    title: 'Over Terrain Vehicle (OTV)',
+    image: '/projects/otv.jpg',
+    shortDesc:
+      'A seed-planting vehicle that navigates past obstacles and identifies plantable substrate, built by a team of eight at the University of Maryland.',
+    description:
+      'Team project at the University of Maryland, where I was coding lead and co-electrician on a team of eight. The vehicle runs on an Arduino Mega with four DC motors, stops on an ultrasonic reading at 20 cm, uses a Jetson-trained vision model to identify plantable substrate, and plants a seed with two servo arms. The lesson I took from it: check the CAD against the real parts.',
+    tags: ['Arduino', 'Jetson', 'C++', 'Robotics', 'ML'],
+    tech: ['Arduino Mega', 'NVIDIA Jetson', 'C++', 'Computer Vision', 'Ultrasonic Sensing', 'Servos'],
+    github: null,
+    link: 'https://sites.google.com/terpmail.umd.edu/the-seeders/electronics-and-key-components',
+    linkLabel: 'Team Site',
+    live: null,
+    period: 'Aug 2023 – Dec 2023',
+    highlights: [
+      'Coding lead and co-electrician on a team of eight',
+      'Arduino Mega driving four DC motors, with an ultrasonic stop at 20 cm',
+      'Jetson-trained vision model for classifying plantable substrate',
+      'Two servo arms that plant a seed',
+    ],
+    bgColor: '#0891b2',
+  },
+  {
+    slug: 'make-paper-easy',
+    title: 'make-paper-easy',
+    image: '/projects/make-paper-easy.jpg',
+    shortDesc:
+      'An open-source tool that turns a research paper into a one-page study sheet with a method diagram and result charts, written for undergraduates.',
+    description:
+      'An open-source tool I wrote that turns a research paper into a one-page study sheet with a method diagram and result charts, written for undergraduates. It is packaged as an Agent Skill backed by Python scripts: it takes a PDF, a PDF link, or a paper webpage such as arXiv, converts the paper to text, and produces the study sheet along with a printable PDF.',
+    tags: ['Open Source', 'Research Tools', 'Agent Skill', 'Education'],
+    tech: ['Python', 'Agent Skills', 'MarkItDown', 'PDFium', 'matplotlib', 'resvg'],
+    github: 'https://github.com/Jae-Lee-Tho/make-paper-easy',
+    live: null,
+    period: '2026',
+    highlights: [
+      'Takes a PDF file, a PDF link, or a paper webpage as input',
+      'Summarizes the paper as a TL;DR, background terms, the problem, the method, key findings, and limitations',
+      'Generates a method diagram and result charts for the sheet',
+      'Outputs a one-page study sheet image and a printable multi-page PDF, plus the full paper as Markdown',
+    ],
+    bgColor: '#4f46e5',
   },
   {
     slug: 'fpga-slot-machine',
@@ -101,26 +193,5 @@ export const projects = [
       'Handles order placement, tracking, and cancellation flows',
     ],
     bgColor: '#ea580c',
-  },
-  {
-    slug: 'otv',
-    title: 'Over Terrain Vehicle (OTV)',
-    image: '/projects/otv.jpg',
-    shortDesc:
-      'An autonomous vehicle prototype that identifies plantable substrates and navigates through obstacles using Jetson ML and Arduino.',
-    description:
-      'Partnered with a multidisciplinary team to prototype an autonomous vehicle that identifies plantable substrates and navigates through obstacles. Enhanced vision systems using Jetson-based machine learning for accurate substrate classification. Programmed Arduino-integrated navigation algorithms enabling efficient obstacle avoidance and destination navigation.',
-    tags: ['Arduino', 'Jetson', 'C++', 'Robotics', 'ML'],
-    tech: ['Arduino', 'NVIDIA Jetson', 'C++', 'Computer Vision', 'Autonomous Navigation'],
-    github: 'https://sites.google.com/terpmail.umd.edu/the-seeders/electronics-and-key-components?authuser=0',
-    live: null,
-    period: 'Aug 2023 – Dec 2023',
-    highlights: [
-      'Jetson-based vision system for substrate classification',
-      'Arduino PID controller for smooth obstacle navigation',
-      'Real-time sensor fusion from ultrasonic + camera array',
-      'Team project demonstrated in competitive engineering showcase',
-    ],
-    bgColor: '#0891b2',
   },
 ]

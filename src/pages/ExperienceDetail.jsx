@@ -125,11 +125,16 @@ export default function ExperienceDetail() {
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
                 style={{ border: '1px solid rgba(255,255,255,0.07)', padding: '24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <p className="spec-label" style={{ marginBottom: 8 }}>Links</p>
+                {project.video && (
+                  <a href={project.video} target="_blank" rel="noreferrer" className="btn-ghost" style={{ fontSize: 10, justifyContent: 'center' }}>
+                    {project.videoLabel || 'Watch Video'} →
+                  </a>
+                )}
                 {project.link ? (
                   <a href={project.link} target="_blank" rel="noreferrer" className="btn-ghost" style={{ fontSize: 10, justifyContent: 'center' }}>
                     {project.linkLabel || 'Website'} →
                   </a>
-                ) : (
+                ) : !project.video && (
                   <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.2)', fontFamily: 'JetBrains Mono, monospace' }}>No public link</span>
                 )}
               </motion.div>
