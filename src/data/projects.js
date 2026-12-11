@@ -1,6 +1,7 @@
 // Display order is set by hand (array order = row order on the homepage).
 // Optional fields: `image` (4:3 thumbnail, also shown on the detail page), `poster`,
-// `video` + `videoLabel`, and `link` + `linkLabel` for a non-GitHub page.
+// `video` + `videoLabel`, `link` + `linkLabel` for a non-GitHub page, and
+// `gallery` (+ `galleryLabel`) for extra images or GIFs on the detail page.
 export const projects = [
   {
     slug: 'drone-control',
@@ -29,6 +30,11 @@ export const projects = [
     title: 'Pick and Place with a Robot Arm',
     image: '/projects/pick-and-place.jpg',
     imageCaption: 'The arm gripping the top block of the tower in the human-robot routine',
+    galleryLabel: 'Simulation',
+    gallery: [
+      { src: '/projects/pick-and-place-letter-h.gif', caption: 'Simulation of the letter H build: the arm places the 12 blocks one at a time, then returns home' },
+      { src: '/projects/pick-and-place-tower.gif', caption: 'Simulation of the tower routine: the 5-block tower moved block by block between position A (+20°) and position B (−20°)' },
+    ],
     shortDesc:
       'A 6-DOF mechArm 270 Pi that assembles the letter H from 12 blocks on its own, using inverse kinematics only.',
     description:
